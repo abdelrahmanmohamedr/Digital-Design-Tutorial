@@ -12,25 +12,24 @@ The repo is split into two series, each in its own top-level folder. Every topic
 
 ### Design series — [`Design-tutorial/`](./Design-tutorial)
 
-| Topic | Folder | What the examples cover | Key files |
-|---|---|---|---|
-| **Verilog fundamentals** | [`Verilog/`](./Design-tutorial/Verilog/examples) | Lexical conventions, numbers, modules & ports, data types, parameters, procedural blocks, blocking vs. non-blocking, conditionals & loops, combinational & sequential logic, FSMs (Moore/Mealy), testbenches | 50 numbered examples, `00`–`49` |
-| **Static Timing Analysis (STA)** | [`STA/`](./Design-tutorial/STA/examples) | Clock creation & generated clocks, clock uncertainty/latency, input/output delays, false paths & multicycle paths, min/max delay, load & drive specification | `Basic_Clock_Creation.tcl`, `False_Paths_and_Multicycle_Paths.tcl`, `Input_and_Output_Delays.tcl` |
-| **Clock Domain Crossing (CDC)** | [`CDC/`](./Design-tutorial/CDC/examples) | 2-FF and 3-FF synchronizers, pulse & edge handling, gray-code conversion and counters, MUX synchronizers, async FIFOs, multi-bit crossing hazards, CDC timing constraints | `00_two_flop_synchronizer.v`, `10_async_fifo.v`, `11_cdc_constraints.tcl` |
-| **Reset / Reset Domain Crossing (RDC)** | [`RDC/`](./Design-tutorial/RDC/examples) | Sync vs. async reset flops, reset synchronizers (+ testbench), soft resets, safe vs. unsafe reset crossings, RDC fixes (sequencing, clock-gate & data isolation), reset glitch filtering, RDC STA constraints | `04_reset_synchronizer.v`, `11_rdc_fix_reset_sequencing.v`, `RDC_STA_Constraints.tcl` |
-| **Low power** | [`Power/`](./Design-tutorial/Power/examples) | Clock gating (coarse & integrated cell), UPF power domains, multi-voltage design, power shutoff, isolation & retention strategies, supply sets & networks, power states, dual-edge-triggered flops | `clock_gating_ICG.v`, `Power_Domains.tcl`, `Retention_Strategies.tcl` |
+| Topic | Folder | What the examples cover|
+|---|---|---|
+| **Verilog fundamentals** | [`Verilog/`](./Design-tutorial/Verilog/examples) | Lexical conventions, numbers, modules & ports, data types, parameters, procedural blocks, blocking vs. non-blocking, conditionals & loops, combinational & sequential logic, FSMs (Moore/Mealy), testbenches |
+| **Static Timing Analysis (STA)** | [`STA/`](./Design-tutorial/STA/examples) | Clock creation & generated clocks, clock uncertainty/latency, input/output delays, false paths & multicycle paths, min/max delay, load & drive specification |
+| **Clock Domain Crossing (CDC)** | [`CDC/`](./Design-tutorial/CDC/examples) | 2-FF and 3-FF synchronizers, pulse & edge handling, gray-code conversion and counters, MUX synchronizers, async FIFOs, multi-bit crossing hazards, CDC timing constraints |
+| **Reset / Reset Domain Crossing (RDC)** | [`RDC/`](./Design-tutorial/RDC/examples) | Sync vs. async reset flops, reset synchronizers (+ testbench), soft resets, safe vs. unsafe reset crossings, RDC fixes (sequencing, clock-gate & data isolation), reset glitch filtering, RDC STA constraints |
+| **Low power** | [`Power/`](./Design-tutorial/Power/examples) | Clock gating (coarse & integrated cell), UPF power domains, multi-voltage design, power shutoff, isolation & retention strategies, supply sets & networks, power states, dual-edge-triggered flops |
 
 ### Verification series — [`Verification-SystemVerilog-tutorial/`](./Verification-SystemVerilog-tutorial)
 
-| Topic | Folder | What the examples cover | Key files |
-|---|---|---|---|
-| **Fundamentals of Verification** | [`Fundamentals of Verification/`](./Verification-SystemVerilog-tutorial/Fundamentals%20of%20Verification/examples) | What verification is and why it dominates project effort, testbench structure, directed vs. random vs. self-checking testbenches, bug reports | `00_polarity_bug.v`, `01_adder_linear_tb.v` → `03_adder_selfcheck_tb.v`, `04_bug_report.txt` |
-| **SystemVerilog part 1 — Syntax** | [`SystemVerilog-part1-Syntax/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part1-Syntax/examples) | `logic` & data types, two-state vs. four-state, signed/unsigned, strings, enums, packed/unpacked structs & unions, arrays (fixed, dynamic, associative, queues) & array methods, loops, `fork/join` process control, interfaces & modports, virtual interfaces, packages | `01_logic_mixed_drivers.sv`, `20_queues.sv`, `30_virtual_interface.sv` |
-| **SystemVerilog part 2 — OOP** | [`SystemVerilog-part2-OOP/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part2-OOP/examples) | Classes, handles & objects, constructors, `this`, static & const members, scope resolution, extern methods, copying (shallow vs. deep), inheritance, virtual methods, `super`, casting, abstract & parameterized classes | `01_handle_object.sv`, `13_virtual_methods.sv`, `10_copying.sv` |
-| **SystemVerilog part 3 — Randomization** | [`SystemVerilog-part3-Randomization/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part3-Randomization/examples) | Constrained-random verification, `rand`/`randc`, pre/post-randomize callbacks, `rand_mode`, constraint blocks, inline & external constraints, `inside`/`dist`/implication/`unique`, `solve...before`, randomizing bus protocols & memory partitions | `00_crv_basics.sv`, `10_dist.sv`, `19_bus_protocol.sv` |
-| **SystemVerilog part 4 — Coverage** | [`SystemVerilog-part4-Coverage/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part4-Coverage/examples) | Code coverage types, FSM coverage, covergroups, bins, cross coverage, coverage options, collecting coverage in Questa & VCS | `02_covergroup_basics.sv`, `04_cross_coverage.sv`, `06_questa_coverage.do`, `07_vcs_coverage.sh` |
+| Topic | Folder | What the examples cover |
+|---|---|---|
+| **Fundamentals of Verification** | [`Fundamentals of Verification/`](./Verification-SystemVerilog-tutorial/Fundamentals%20of%20Verification/examples) | What verification is and why it dominates project effort, testbench structure, directed vs. random vs. self-checking testbenches, bug reports |
+| **SystemVerilog part 1 — Syntax** | [`SystemVerilog-part1-Syntax/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part1-Syntax/examples) | `logic` & data types, two-state vs. four-state, signed/unsigned, strings, enums, packed/unpacked structs & unions, arrays (fixed, dynamic, associative, queues) & array methods, loops, `fork/join` process control, interfaces & modports, virtual interfaces, packages |
+| **SystemVerilog part 2 — OOP** | [`SystemVerilog-part2-OOP/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part2-OOP/examples) | Classes, handles & objects, constructors, `this`, static & const members, scope resolution, extern methods, copying (shallow vs. deep), inheritance, virtual methods, `super`, casting, abstract & parameterized classes |
+| **SystemVerilog part 3 — Randomization** | [`SystemVerilog-part3-Randomization/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part3-Randomization/examples) | Constrained-random verification, `rand`/`randc`, pre/post-randomize callbacks, `rand_mode`, constraint blocks, inline & external constraints, `inside`/`dist`/implication/`unique`, `solve...before`, randomizing bus protocols & memory partitions |
+| **SystemVerilog part 4 — Coverage** | [`SystemVerilog-part4-Coverage/`](./Verification-SystemVerilog-tutorial/SystemVerilog-part4-Coverage/examples) | Code coverage types, FSM coverage, covergroups, bins, cross coverage, coverage options, collecting coverage in Questa & VCS |
 
-There's no required order — jump into whatever's relevant to you.
 
 ## Folder structure
 
