@@ -1,0 +1,7 @@
+# Simulator outputs (Questa/ModelSim/VCS/Xcelium/Icarus/Verilator)
+work/
+*.wlf
+transcript
+*.vcd
+*.log
+*.bak
