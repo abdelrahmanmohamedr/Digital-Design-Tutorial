@@ -1,0 +1,38 @@
+// Verification examples — 04: A good bug report
+// Source: ChipVerify "Bug Lifecycle" (Verification Closure & Sign-Off)
+//
+// A bug report must let ANY engineer reproduce the failure without
+// talking to the person who filed it. The single most-omitted field
+// is the SEED — without it a random failure is unreproducible.
+
+Title:
+  axi_slv: BRESP asserted two cycles late after length-16 write burst
+
+Status:        Open
+Severity:      S2 (Critical)   Priority: P1
+Assignee:      <designer>      Reported by: <dv engineer>
+Component:     axi_slv         Found in: seed 0xA3F1 regression
+
+Simulation command + seed:
+  vsim -sv_seed 0xA3F1 tb_top +UVM_TESTNAME=axi_rand_wr_test
+
+RTL version:
+  commit 3f7c2a1 (branch: feature/axi_burst_fix)
+
+Expected behaviour (per spec, section 4.2.1):
+  BRESP asserted on the third cycle after the last write beat.
+
+Observed behaviour:
+  BRESP asserted on the FIFTH cycle after the last write beat —
+  2-cycle gap, repeatable across 6/10 seeds. Waveform: wave.sv
+  marker @9800ns, rd window; bvalid/bresp shown vs awlast.
+
+Minimal reproducer (directed, non-randomised):
+  - write 16 beats to address 0x2000, burst length 16
+  - observe BRESP timing on the last beat
+  - check: bresp latency must be 3 cycles, measured from awlast
+
+Root-cause hint:
+  symptom (late BRESP) is NOT the location — trace backward to where
+  bresp_latency first diverges from spec; suspect the outstanding-
+  transaction counter that is missing a reset on the burst-abort path.
